@@ -55,25 +55,8 @@ nmap <Enter> o<ESC>
 nmap <S-Enter> O<ESC>j
 nmap <C-Enter> o<ESC>k
 
-"" Using Ctrl and k or j will duplicate the current line above or below
-nnoremap <C-j> yyp
-nnoremap <C-k> yyP
-
 "" Using Ctrl-B to go to the end of the previous word
 noremap <C-b> ge
-
-"" Motions for making selection easier
-nnoremap <C-l> ve
-vnoremap <C-l> e
-
-nnoremap <C-h> vb
-vnoremap <C-h> b
-
-nnoremap <C-j> vj
-vnoremap <C-j> j
-
-nnoremap <C-k> vk
-vnoremap <C-k> k
 
 " Toggle displaying a character with whitespace
 nnoremap <silent> <Leader>l :set list!<CR>
@@ -149,12 +132,28 @@ EOF
 nnoremap <silent>- :Oil<CR>
 nnoremap <silent><Leader>- :Oil --float<CR>
 
+" Completion
+set completeopt=menu,menuone,popup,noselect
 
 " blink.cmp
 lua << EOF
 require("blink.cmp").setup({
-    keymap = {preset = "default" },
+    keymap = {
+        preset = "default",
+
+        ['<C-n>'] = { 'show', 'select_next', 'fallback' },
+        ['<C-p>'] = { 'select_prev', 'show_signature', 'hide_signature' },
+
+        ['<C-k>'] = { 'scroll_signature_up',   'fallback' },
+        ['<C-j>'] = { 'scroll_signature_down', 'fallback' },
+
+        ['<C-y>'] = {'accept'},
+        ['<C-x>'] = {'cancel'},
+    },
     completion = {
+        list = {
+            selection = { preselect = false, auto_insert = false}
+        },
         menu = {
             auto_show = false,
         },
@@ -164,5 +163,8 @@ require("blink.cmp").setup({
         },
         ghost_text = { enabled = false },
     },
+    signature = {
+        enabled = true,
+    }
 })
 EOF
