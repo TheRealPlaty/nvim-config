@@ -11,3 +11,6 @@
 [submodule "pack/vendor/start/blink.cmp"]
 	path = pack/vendor/start/blink.cmp
 	url = https://github.com/Saghen/blink.cmp.git
+[submodule "pack/vendor/start/vim-bufferline"]
+	path = pack/vendor/start/vim-bufferline
+	url = https://github.com/bling/vim-bufferline.git
