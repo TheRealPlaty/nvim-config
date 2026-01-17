@@ -169,6 +169,11 @@ require("blink.cmp").setup({
 })
 EOF
 
+"" Buffer navigation motions
+nnoremap <silent> <C-n> :bn<CR>
+nnoremap <silent> <C-p> :bp<CR>
+nnoremap <silent> <C-c> :bd<CR>
+
 "" vim-bufferline
 let g:bufferline_show_bufnr = 0
 let g:bufferline_echo = 0
