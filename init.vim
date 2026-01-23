@@ -1,4 +1,4 @@
-"       Basic settings
+" Basic settings
 set nocompatible
 set noswapfile
 set noswapfile
@@ -96,6 +96,61 @@ set expandtab
 set shiftwidth=4
 set tabstop=4
 
+"" Custom commands 
+command! -nargs=+  CppClass call MakeCppClass(<q-args>)
+
+function! MakeCppClass(name)
+
+    let parts = GetParents(a:name)
+    let className = parts[0]
+    let parents = ""
+    if len(parts) > 1
+        let parents = parts[1]
+    endif
+
+
+    let header = className . ".hpp"
+    let source = className . ".cpp"
+
+    let classStr = "class " . className
+    if parents != ""
+        let classStr = classStr . ":" . parents
+    endif
+
+    " Create header
+    if !filereadable(header)
+        execute "edit " . header
+        call setline(1, [
+                    \ "// " . header,
+                    \ "#pragma once",
+                    \ "",
+                    \ classStr . " {",
+                    \ "",
+                    \ "};",
+            \ ])
+        write
+    endif
+
+    " Create source
+    if !filereadable(source)
+        execute "edit " . source
+        call setline(1, [
+                    \ "// " . source,
+                    \ '#include "' . header . '"',
+                    \ "",
+                    \ ])
+        write
+    endif
+
+    " Open header
+    execute "edit " . header
+endfunction
+
+function! GetParents(str)
+    let parts = split(a:str, ":")
+    return parts
+endfunction
+
 " TreeSitter
 packadd nvim-treesitter
 lua << EOF
@@ -109,6 +164,21 @@ require("nvim-treesitter").setup{
     },
 }
 EOF
+
+" LSP Configuration
+" Navigation
+nnoremap <silent>gd :lua vim.lsp.buf.definition()<CR>
+nnoremap <silent>gD :lua vim.lsp.buf.declaration()<CR>
+nnoremap <silent>gi :lua vim.lsp.buf.implementation()<CR>
+
+" Code actions
+nnoremap <silent><Leader>r :lua vim.lsp.buf.rename()<CR>
+nnoremap <silent><Leader>a :lua vim.lsp.buf.code_action()<CR>
+
+" Diagnostic
+nnoremap <silent><Leader>e :lua vim.diagnostic.open_float()<CR>
+nnoremap <silent>] :lua vim.diagnostic.goto_next()<CR>
+nnoremap <silent>] :lua vim.diagnostic.goto_prev()<CR>
 
 " Autocommand for treesitter
 augroup StartTreesitter
