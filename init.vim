@@ -108,6 +108,7 @@ function! MakeCppClass(name)
         let parents = parts[1]
     endif
 
+    let cwd = expand("%:h") . "/"
 
     let header = className . ".hpp"
     let source = className . ".cpp"
@@ -119,7 +120,7 @@ function! MakeCppClass(name)
 
     " Create header
     if !filereadable(header)
-        execute "edit " . header
+        execute "edit " . cwd . header
         call setline(1, [
                     \ "// " . header,
                     \ "#pragma once",
@@ -133,7 +134,7 @@ function! MakeCppClass(name)
 
     " Create source
     if !filereadable(source)
-        execute "edit " . source
+        execute "edit " . cwd . source
         call setline(1, [
                     \ "// " . source,
                     \ '#include "' . header . '"',
@@ -143,7 +144,7 @@ function! MakeCppClass(name)
     endif
 
     " Open header
-    execute "edit " . header
+    execute "edit " . cwd . header
 endfunction
 
 function! GetParents(str)
