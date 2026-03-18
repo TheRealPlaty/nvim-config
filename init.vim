@@ -252,3 +252,15 @@ autocmd VimEnter *
     \ let &statusline='%{bufferline#refresh_status()}'
       \ .bufferline#get_status_string()
 
+
+"" compile-mode.nvim
+lua << EOF
+vim.g.compile_mode = {
+    default_command = "",
+    recompile_no_fail = true,
+    hidden_buffer = true,
+    focus_compilation_buffer = true,
+}
+EOF
+nnoremap <Leader>B :below Compile<CR>
+nnoremap <Leader>b :below Recompile<CR>

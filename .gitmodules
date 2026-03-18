@@ -14,3 +14,9 @@
 [submodule "pack/vendor/start/vim-bufferline"]
 	path = pack/vendor/start/vim-bufferline
 	url = https://github.com/bling/vim-bufferline.git
+[submodule "pack/vendor/opt/compile-mode.nvim"]
+	path = pack/vendor/start/compile-mode.nvim
+	url = https://github.com/ej-shafran/compile-mode.nvim.git
+[submodule "pack/vendor/start/plenary.nvim"]
+	path = pack/vendor/start/plenary.nvim
+	url = https://github.com/nvim-lua/plenary.nvim.git
