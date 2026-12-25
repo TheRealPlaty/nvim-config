@@ -20,3 +20,6 @@
 [submodule "pack/vendor/start/plenary.nvim"]
 	path = pack/vendor/start/plenary.nvim
 	url = https://github.com/nvim-lua/plenary.nvim.git
+[submodule "pack/vendor/start/blink.lib"]
+	path = pack/vendor/start/blink.lib
+	url = https://github.com/saghen/blink.lib.git
