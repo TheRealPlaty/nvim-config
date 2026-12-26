@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "nvim-treesitter": {
+      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
+    },
     "oil.nvim": {
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim.git"

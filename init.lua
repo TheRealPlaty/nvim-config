@@ -1,5 +1,6 @@
 -- Load plugins
 vim.pack.add( {'https://github.com/stevearc/oil.nvim.git'} )
+vim.pack.add({'https://github.com/nvim-treesitter/nvim-treesitter.git'})
 
 -- Helpers
 local map = vim.keymap.set
@@ -28,6 +29,13 @@ set.listchars = 'space:\\xB7'
 set.expandtab = true
 set.shiftwidth = 4
 set.tabstop = 4
+
+-- Folding
+vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.wo[0][0].foldmethod = 'expr'
+
+-- Indentation
+vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
 -- Mappings
 local normalUnmapped = {'<Space>', '<Enter>', '<BS>', '-'}
@@ -60,4 +68,15 @@ require('oil').setup({
   view_option = {
     show_hidden = true,
   },
+})
+
+-- Treesitter
+require('nvim-treesitter').setup({
+    ensure_installed = {'c', 'cpp', 'swift', 'rust', 'cs', 'ada'}
+})
+
+-- Autocommand for running TS
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { '<filetype>' },
+  callback = function() vim.treesitter.start() end,
 })
