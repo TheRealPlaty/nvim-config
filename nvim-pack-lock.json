@@ -8,6 +8,18 @@
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim.git"
     },
+    "mini.completion": {
+      "rev": "cdf8bdff3d98b1ef10dde0a3d4e727358fa89d41",
+      "src": "https://github.com/nvim-mini/mini.completion"
+    },
+    "mini.icons": {
+      "rev": "a1cd71362cf7dbb60dd9cdcfbd3cda9665b2b4a4",
+      "src": "https://github.com/nvim-mini/mini.icons.git"
+    },
+    "mini.snippets": {
+      "rev": "493cc4678488b6352b54fb722eda739014f65129",
+      "src": "https://github.com/nvim-mini/mini.snippets.git"
+    },
     "nvim-lspconfig": {
       "rev": "f8af3741eff36b4034edcf7f624e461ce3e0d055",
       "src": "https://github.com/neovim/nvim-lspconfig.git"

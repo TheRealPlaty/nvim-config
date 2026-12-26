@@ -5,7 +5,9 @@ vim.pack.add({'https://github.com/neovim/nvim-lspconfig.git'})
 vim.pack.add({'https://github.com/mason-org/mason.nvim.git'})
 vim.pack.add({'https://github.com/nvim-lua/plenary.nvim.git'})
 vim.pack.add({'https://github.com/ej-shafran/compile-mode.nvim.git'})
-
+vim.pack.add({ 'https://github.com/nvim-mini/mini.completion' })
+vim.pack.add({ 'https://github.com/nvim-mini/mini.icons.git' })
+vim.pack.add({ 'https://github.com/nvim-mini/mini.snippets.git' })
 
 -- Helpers
 local map = vim.keymap.set
@@ -20,7 +22,6 @@ set.clipboard = 'unnamedplus'
 set.termguicolors = true
 set.wildmenu = true
 set.hlsearch = true
-
 
 set.wrap = false
 set.cursorline = true
@@ -59,15 +60,23 @@ map('n', '-', ':Oil<CR>')
 map('n', '<leader>C', ':below Compile<CR>')
 map('n', '<leader>cc', ':below Recompile<CR>')
 
+-- mini libraries
+require('mini.icons').setup({
+    style = 'ascii'
+})
+MiniIcons.mock_nvim_web_devicons()
+
+require('mini.snippets').setup()
+
 -- Oil.nvim
 require('oil').setup({
   default_file_explorer = true,
   watch_for_changes = true,
   columns = {
-    "icon",
     "permissions",
     "size",
     "mtime",
+    "icon",
   },
   keymaps = {
     ['<leader><Space>'] = 'actions.preview',
@@ -99,3 +108,13 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- LSP and Mason
 require('mason').setup()
+
+-- mini.completion
+require('mini.completion').setup({
+    delay = { completion = 100, info = 100, signature = 50 },
+    lsp_completion = {
+        source_func = 'completefunc'
+    },
+    
+})
+
