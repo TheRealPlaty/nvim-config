@@ -1,6 +1,9 @@
 -- Load plugins
 vim.pack.add( {'https://github.com/stevearc/oil.nvim.git'} )
 vim.pack.add({'https://github.com/nvim-treesitter/nvim-treesitter.git'})
+vim.pack.add({'https://github.com/neovim/nvim-lspconfig.git'})
+vim.pack.add({'https://github.com/mason-org/mason.nvim.git'})
+
 
 -- Helpers
 local map = vim.keymap.set
@@ -80,3 +83,7 @@ vim.api.nvim_create_autocmd('FileType', {
   pattern = { '<filetype>' },
   callback = function() vim.treesitter.start() end,
 })
+
+
+-- LSP and Mason
+require('mason').setup()
