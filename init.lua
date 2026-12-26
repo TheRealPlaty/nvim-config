@@ -3,12 +3,14 @@ vim.pack.add( {'https://github.com/stevearc/oil.nvim.git'} )
 vim.pack.add({'https://github.com/nvim-treesitter/nvim-treesitter.git'})
 vim.pack.add({'https://github.com/neovim/nvim-lspconfig.git'})
 vim.pack.add({'https://github.com/mason-org/mason.nvim.git'})
+vim.pack.add({'https://github.com/nvim-lua/plenary.nvim.git'})
+vim.pack.add({'https://github.com/ej-shafran/compile-mode.nvim.git'})
 
 
 -- Helpers
 local map = vim.keymap.set
 local set = vim.o
- 
+
 -- Basic global settings
 set.number = true
 set.relativenumber = true
@@ -43,7 +45,7 @@ vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 -- Mappings
 local normalUnmapped = {'<Space>', '<Enter>', '<BS>', '-'}
 
-for index, value in ipairs(normalUnmapped) do
+for _, value in ipairs(normalUnmapped) do
     map('n', value, '<Nop>')
 end
 
@@ -53,6 +55,9 @@ map('n', '<leader>w', ':w<CR>')
 map('n', ';', ':')
 map('n', '-', ':Oil<CR>')
 
+-- Compmode mappings
+map('n', '<leader>C', ':below Compile<CR>')
+map('n', '<leader>cc', ':below Recompile<CR>')
 
 -- Oil.nvim
 require('oil').setup({
@@ -73,6 +78,14 @@ require('oil').setup({
   },
 })
 
+-- Compmode
+vim.g.compile_mode = {
+    default_command = "",
+    recompile_no_fail = true,
+    hidden_buffer = true,
+    focus_compilation_buffer = true,
+}
+
 -- Treesitter
 require('nvim-treesitter').setup({
     ensure_installed = {'c', 'cpp', 'swift', 'rust', 'cs', 'ada'}
@@ -83,7 +96,6 @@ vim.api.nvim_create_autocmd('FileType', {
   pattern = { '<filetype>' },
   callback = function() vim.treesitter.start() end,
 })
-
 
 -- LSP and Mason
 require('mason').setup()
